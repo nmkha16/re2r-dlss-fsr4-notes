@@ -1,0 +1,12 @@
+title: RE2R DLSS + FSR 4 patch notes
+description: NVIDIA DLSS, AMD FSR 4, frame generation, DLSS 5 and low latency for Resident Evil 2 (2019), as an REFramework plugin.
+markdown: kramdown
+kramdown:
+  input: GFM
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - README.md
