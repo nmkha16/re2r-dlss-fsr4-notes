@@ -11,7 +11,36 @@ Steam versions of the game (with and without ray tracing).
 
 **Download:** [RE2R DLSS + FSR 4 on Nexus Mods](https://www.nexusmods.com/residentevil22019/mods/3224)
 
-Newest version first. Versions: [v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+
+## v0.1.2
+
+*2026-11-27*
+
+Update for **RE2R DLSS + FSR 4**, for both Steam versions of Resident Evil 2 (with and without ray tracing): ReShade and RenoDX compatibility, DLSS 5 fixes and stability fixes.
+
+### ReShade and RenoDX
+- **Works with ReShade (and RenoDX) in as many setups as possible, in SDR and HDR.**
+
+### DLSS 5
+- **One point before the UI for DLSS 5 "after post-processing" and frame generation's HUD-less image**, on both game versions. The HUD stays sharp and untouched, also with 10-bit and HDR output.
+- **Inventory: no more flicker when it opens and closes** on the version with ray tracing (confirmed), and the inventory's 3D backdrop gets DLSS 5 too.
+- **Ray tracing version, engine mode off (TAA route), below 100%:** DLSS 5 "after post-processing" no longer needs "Post effects at full resolution".
+
+### Fixes
+- **Turning DLSS Frame Generation off no longer crashes the game.** A driver reset (TDR) or GPU crash could follow 0.3 to 9 seconds after switching it off.
+- **DLSS could switch itself off for the whole session** when two threads started it at the same moment.
+- **Universal frame pacing (ANR FG):** steadier pacing, from a fix to how it waits for the game's frames.
+- **Settings** are written to a temporary file first, so a crash while saving can't leave a broken file.
+- **Game folders with non-English characters** in the path now work.
+
+### Known issues
+- **DirectX 12 only.** DirectX 11 is not supported.
+- **Version without ray tracing:** with DLSS 5 on, the picture can still change for about one frame when the inventory closes.
+- **HDR output** through DLSS 5 "after post-processing" hasn't been tested on an HDR screen yet.
+- **Problems?** Send `reframework\data\re2r-dlss-fsr4\re2r-dlss-fsr4.log` (its first line should read `re2r-dlss-fsr4 v0.1.2 loaded ...`).
+
+DLSS, DLSS Frame Generation, Ray Reconstruction, DLSS 5 and Reflex are NVIDIA's technology; FSR, Anti-Lag 2 and FidelityFX are AMD's. ANR FG is by Apex Compute, included with their permission.
 
 ## v0.1.1
 
