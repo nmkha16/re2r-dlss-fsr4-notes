@@ -11,7 +11,32 @@ Steam versions of the game (with and without ray tracing).
 
 **Download:** [RE2R DLSS + FSR 4 on Nexus Mods](https://www.nexusmods.com/residentevil22019/mods/3224)
 
-Newest version first. Versions: [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+
+## v0.1.3
+
+*2026-12-05*
+
+Update for **RE2R DLSS + FSR 4**: simpler sharpening on the version with ray tracing, and a fix for movies shown on in-game screens.
+
+### Sharpening (version with ray tracing)
+- **One switch, one slider.** Fixes > **Sharpening** (it was "Keep game sharpening") turns sharpening on or off, and Main > **Sharpness** sets how strong it is. Your setting carries over.
+- **The game's own sharpening is used by default.** The one case the game doesn't sharpen is below 100% with "Post effects at full resolution" off. There the mod's sharpening fills in automatically, at the same Sharpness. The two never run together.
+- **Same sharpness with "Post effects at full resolution" on or off.** At 100% (DLAA) the picture was blurry with it on and oversharpened with it off, because the slider didn't control the game's sharpening there. It does now.
+- **Sharpening off means no sharpening at all**, at every resolution. Sharpness 0 is the lightest sharpening, not off.
+- **Inventory backdrop:** with "Post effects at full resolution" on and Sharpening off, the inventory's background no longer shows a too-bright picture.
+
+### Movies on in-game screens
+- **No more ghosts or smearing in movies shown on screens in the game**, such as the CCTV on the police station's laptop. Fixes > **Clean movies on screens** (on by default).
+
+### Known issues
+- **Version with ray tracing:** with "Post effects at full resolution" on and Sharpening off, the picture can still flicker for a frame when the inventory closes.
+- **Version without ray tracing:** with DLSS 5 on, the picture can still change for about one frame when the inventory closes. Its sharpening options are unchanged in this update.
+- **Clean movies on screens** was tested on the version with ray tracing, with DLSS below 100%. The monitor's scanlines can show some moiré.
+- **DirectX 12 only.** DirectX 11 is not supported.
+- **Problems?** Send `reframework\data\re2r-dlss-fsr4\re2r-dlss-fsr4.log` (its first line should read `re2r-dlss-fsr4 v0.1.3 loaded ...`).
+
+DLSS, DLSS Frame Generation, Ray Reconstruction, DLSS 5 and Reflex are NVIDIA's technology; FSR, Anti-Lag 2 and FidelityFX are AMD's. ANR FG is by Apex Compute, included with their permission.
 
 ## v0.1.2
 
