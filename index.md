@@ -11,7 +11,30 @@ Steam versions of the game (with and without ray tracing).
 
 **Download:** [RE2R DLSS + FSR 4 on Nexus Mods](https://www.nexusmods.com/residentevil22019/mods/3224)
 
-Newest version first. Versions: [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) ·
+[v0.1.0](#v010)
+
+## v0.1.4
+
+*2026-12-20*
+
+Update for **RE2R DLSS + FSR 4**: fixes for FPS drops (log flush spam and fast-turn camera cuts), DLSS 5 without "Post effects at full resolution", and 100% DLAA stability.
+
+### Performance & Frame Generation
+- **Eliminated per-frame SceneInfo log spam (RT build):** With Ray Tracing enabled, both the compute and draw velocity passes ran every frame and flipped `last_pass`, triggering ~180–240 synchronous disk-flushed `logf()` writes per second on the recording thread (even with Debug logging off). Each pass kind now logs once on first sight and every 600 reads thereafter.
+- **Fixed FPS drops on fast camera movement (RT & Non-RT):** Replaced the raw `View × Projection` matrix delta check in `r2e_vp_cut` (which false-triggered camera cuts on fast mouse flicks / quick-turns `> ~22°/frame`, resetting Frame Generation and dropping generated frames) with FOV-independent angle (`> 90°`), FOV-snap (`> 50%`), and position-teleport (`> 1 m`) checks.
+
+### DLSS 5 & 100% DLAA
+- **DLSS 5 ("After post-processing") without "Post effects at full resolution":** Added `UNORDERED_ACCESS` hand-off detection in `hudless_handoff.h` so DLSS 5 ("After post-processing") and HUD-less Frame Generation now detect the TAA-route upscale output below 100%.
+- **DLSS 5 ("Before post-processing") on the TAA route:** Routed DLSS through `sa_sharp_target` (`RGBA16F`) when DLSS 5 runs before post-processing at 100% DLAA or below 100% with Sharpening off, ensuring safe typed UAV loads.
+- **Stable 100% DLAA (RT build):** Automatically routes 100% (DLAA) through the TAA route in `re2dlss_ui.lua` (where post effects already run at full display resolution) and adds `color == out` `UAV <-> SR` safety barriers in `r2e_run`.
+
+### Known issues
+- **Ray Reconstruction / Ray Regeneration** still requires **Post effects at full resolution** on (DLSS-D needs linear HDR scene color before post-processing).
+- **DirectX 12 only.** DirectX 11 is not supported.
+- **Problems?** Send `reframework\data\re2r-dlss-fsr4\re2r-dlss-fsr4.log` (its first line should read `re2r-dlss-fsr4 v0.1.4 loaded ...`).
+
+DLSS, DLSS Frame Generation, Ray Reconstruction, DLSS 5 and Reflex are NVIDIA's technology; FSR, Anti-Lag 2 and FidelityFX are AMD's. ANR FG is by Apex Compute, included with their permission.
 
 ## v0.1.3
 
